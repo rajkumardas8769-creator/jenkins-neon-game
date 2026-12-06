@@ -30,5 +30,18 @@ pipeline {
                 sh 'mvn package'
             }
         }
+        stage('docker build') {
+    steps {
+        sh 'docker build -t neon-game:${BUILD_NUMBER} .'
+    }
+}
+stage('docker run') {
+    steps {
+        sh '''
+          docker rm -f neon-game || true
+          docker run -d --name neon-game -p 8085:8080 neon-game:${BUILD_NUMBER}
+        '''
+    }
+}
     }
 }
