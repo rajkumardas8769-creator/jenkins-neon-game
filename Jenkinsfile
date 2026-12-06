@@ -37,10 +37,8 @@ pipeline {
 }
 stage('docker container creation') {
     steps {
-        sh '
-          
-          docker run -d --name neon-game -p 8085:8080 neon-game-image:v1
-        '
+        sh 'docker run -d --name neon-game -p 8085:8080 neon-game-image:v1'
+        
     }
 }
     }
