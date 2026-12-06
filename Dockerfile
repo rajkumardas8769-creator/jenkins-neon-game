@@ -1,4 +1,3 @@
-cd /tmp/workspace/jenkins-neon-game
 cat > Dockerfile << 'EOF'
 FROM tomcat:10.1-jdk21
 RUN rm -rf /usr/local/tomcat/webapps/*
