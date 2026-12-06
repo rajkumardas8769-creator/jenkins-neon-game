@@ -25,7 +25,7 @@ pipeline {
                 sh 'mvn  test'
             }
         }
-         stage('packaage') {
+         stage('package') {
             steps {
                 sh 'mvn package'
             }
